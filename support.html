@@ -1,0 +1,170 @@
+<!doctype html>
+<html>
+<head>
+
+<title>support</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body {
+   
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #dbd7d7;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+}
+
+.mainform {
+    background-color: white;
+    padding: 30px;
+    width: 420px;
+    border-radius: 18px;
+}
+
+.graycase-title {
+    animation: graycaseIntro 1.5s ease-out forwards;
+    letter-spacing: 1px;
+}
+
+@keyframes graycaseIntro {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+   
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+
+.personal-input input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-top: 5px;
+    box-sizing: border-box;
+}
+
+textarea {
+    width: 100%;
+    margin-top: 15px;
+    border-radius: 10px;
+
+}
+
+.buttonsub {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background-color: #951b1b;
+    color: white;
+    font-size: 16px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+}
+
+.buttonsub:hover {
+    background-color: #7a1515;
+}
+
+
+#savedList {
+    list-style: none;
+    margin-top: 10px;
+}
+
+</style>
+</head>
+<body>
+   <div class="mainform" >
+    <h2 class="graycase-title">GrayCase Support</h2>
+   <div class="personal-label">
+   <label for="fullname">fullname:</label>
+   </div>
+   <div class="personal-input">
+   <input name="info" id="fullname" type="input">
+    </div>
+    <div class="personal-label">
+    <label for="email">Email:</label>
+    </div>
+    <div class="personal-input">
+    <input name="info" id="email" type="text" >
+  </div>
+  <div class="index">
+ 
+  </div>
+<div class="complainment">
+<textarea rows="7" cols="40" placeholder="enter here what you want  to complain about:("></textarea>
+</div>
+<div class="button">
+    <input  class="buttonsub"   type="submit" value="submit">
+   <h3>Saved Complaints</h3>
+<ul id="savedList"></ul>
+
+</div>
+   </div>
+   <script>
+const nameInput = document.getElementById("fullname");
+const emailInput = document.getElementById("email");
+const complaintInput = document.querySelector("textarea");
+const list = document.getElementById("savedList");
+const submitBtn = document.querySelector(".buttonsub");
+
+// Load saved data when page opens
+let complaints = JSON.parse(localStorage.getItem("complaints")) || [];
+renderList();
+
+// Save data
+submitBtn.addEventListener("click", function (e) {
+    e.preventDefault();
+
+    if (!nameInput.value || !emailInput.value || !complaintInput.value) return;
+
+    complaints.push({
+        name: nameInput.value,
+        email: emailInput.value,
+        text: complaintInput.value
+    });
+
+    localStorage.setItem("complaints", JSON.stringify(complaints));
+    renderList();
+
+    nameInput.value = "";
+    emailInput.value = "";
+    complaintInput.value = "";
+});
+
+// Show list
+function renderList() {
+    list.innerHTML = "";
+
+    complaints.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+            <strong>${item.name}</strong> (${item.email})<br>
+            ${item.text}<br>
+            <button onclick="editItem(${index})">Edit</button>
+            <button onclick="deleteItem(${index})">Delete</button>
+            <hr>
+        `;
+        list.appendChild(li);
+    });
+}
+
+// Delete
+function deleteItem(index) {
+    complaints.splice(index, 1);
+    localStorage.setItem("complaints", JSON.stringify(complaints));
+    renderList();
+}
+
+
+</script>
+
+</body>
+</html>
